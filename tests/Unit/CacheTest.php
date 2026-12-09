@@ -28,6 +28,8 @@ use org\bovigo\vfs\vfsStream;
 use org\bovigo\vfs\vfsStreamDirectory;
 use PHPUnit\Framework\TestCase;
 use Psr\Cache\CacheItemInterface;
+use Symfony\Component\Cache\Adapter\RedisTagAwareAdapter;
+use Symfony\Component\Cache\PruneableInterface;
 
 /**
  * @uses \CrowdSec\RemediationEngine\Configuration\Cache\Memcached::getConfigTreeBuilder
@@ -299,11 +301,14 @@ final class CacheTest extends TestCase
         } catch (CacheStorageException $e) {
             $error = $e->getMessage();
         }
-        if (in_array($cacheType, ['PhpFilesAdapter', 'PhpFilesAdapterWithTags'])) {
+        // Since Symfony 8, RedisTagAwareAdapter implements PruneableInterface
+        $redisTagsPruneable = 'RedisAdapterWithTags' === $cacheType
+                              && is_subclass_of(RedisTagAwareAdapter::class, PruneableInterface::class);
+        if (in_array($cacheType, ['PhpFilesAdapter', 'PhpFilesAdapterWithTags']) || $redisTagsPruneable) {
             $this->assertEquals(
                 '',
                 $error,
-                'Php files Cache can be pruned'
+                'Cache can be pruned'
             );
         } else {
             PHPUnitUtil::assertRegExp(
