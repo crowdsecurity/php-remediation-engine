@@ -15,6 +15,18 @@ As far as possible, we try to adhere to [Symfony guidelines](https://symfony.com
 
 ---
 
+## [4.4.0](https://github.com/crowdsecurity/php-remediation-engine/releases/tag/v4.4.0) - 2026-12-09
+[_Compare with previous release_](https://github.com/crowdsecurity/php-remediation-engine/compare/v4.3.2...v4.4.0)
+
+
+### Changed
+
+- Allow Symfony 8 packages
+- Use `crowdsec/common` `^3.1.0`, `crowdsec/capi-client` `^3.6.0` and `crowdsec/lapi-client` `^3.8.0` dependencies
+- With Symfony 8, `pruneCache` also works for Redis cache with tags (Symfony's `RedisTagAwareAdapter` is now prunable)
+
+---
+
 ## [4.3.2](https://github.com/crowdsecurity/php-remediation-engine/releases/tag/v4.3.2) - 2026-02-16
 [_Compare with previous release_](https://github.com/crowdsecurity/php-remediation-engine/compare/v4.3.1...v4.3.2)
 
